@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Lockup from '../components/Lockup.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HeroImage from '../components/HeroImage.astro';
+import Credentials from '../components/Credentials.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Filters from '../components/Filters.astro';
+import CtaBand from '../components/CtaBand.astro';
+import home from '../data/home.json';
+import clients from '../data/clients.json';
+
+const featured = (await getCollection('projects', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Home">
+  <PageIntro home eyebrow={home.eyebrow} title={home.headline} lede={home.lede} button={{ label: 'Talk to us', href: '/contact/' }} />
+  <HeroImage src={home.heroImage} alt={home.heroAlt} height={640} position="center 36%" caption={home.heroCaption} />
+
+  <nav class="overlap" aria-label="Our practices">
+    <div class="wrap overlap-grid" style="--min: 420px">
+      <a class="card-dark" href="/cladding-remediation/" style="gap: 14px; padding: 40px 40px 44px">
+        <Lockup suffix="CRC" size="tag" class="self-start" />
+        <span class="card-title" style="font-size: 22px">Cladding remediation</span>
+        <span class="card-text">{home.crcCard}</span>
+        <span class="card-more">Explore cladding remediation <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="card-dark" href="/project-management/" style="gap: 14px; padding: 40px 40px 44px">
+        <Lockup suffix="PM" size="tag" />
+        <span class="card-title" style="font-size: 22px">Project management</span>
+        <span class="card-text">{home.pmCard}</span>
+        <span class="card-more">Explore project management <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </nav>
+
+  <Credentials />
+
+  <section class="on-dark" data-filter-scope>
+    <div class="wrap section">
+      <div class="section-head" style="margin-bottom: 32px">
+        <div><div class="rule"></div><h2 class="h2">Selected projects</h2></div>
+        <a class="link-strong" href="/projects/">All projects</a>
+      </div>
+      <div style="margin-bottom: 36px"><Filters /></div>
+      <div class="project-grid">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Clients">
+    <div class="wrap section--tight">
+      <div class="section-head" style="margin-bottom: 36px">
+        <div>
+          <p class="eyebrow" style="margin-bottom: 10px">Trusted by</p>
+          <h2 style="font-size: clamp(24px, 2.6vw, 30px); line-height: 1.2">{clients.heading}</h2>
+        </div>
+        <a class="link-strong" href="/projects/">See their projects</a>
+      </div>
+      <ul class="client-grid">
+        {clients.clients.map((c) => <li><img src={c.logo} alt={c.name} loading="lazy" style={`height: ${c.height}px`} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="rule"></div>
+    <h2 class="h2" style="margin-bottom: 48px; max-width: 720px">{home.teamHeading}</h2>
+    <div class="people-grid">
+      {people.map((p) => (
+        <div class="person">
+          <img src={p.data.photo} alt={p.data.name} loading="lazy" style={`object-position: ${p.data.photoPosition}`} />
+          <h3>{p.data.name}</h3>
+          <p>{p.data.short}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand heading={home.ctaHeading} text={home.ctaText} button="Discuss a building" />
+</Base>
+
+<style>
+  :global(.self-start), .card-dark :global(.lockup) { align-self: flex-start; }
+</style>

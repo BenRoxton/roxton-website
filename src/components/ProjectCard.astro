@@ -1,0 +1,16 @@
+---
+import PracticeTag from './PracticeTag.astro';
+interface Props { project: any; showStatus?: boolean; tall?: boolean }
+const { project, showStatus = false, tall = true } = Astro.props;
+const d = project.data;
+---
+<a class="project-card" href={`/projects/${project.id}/`} data-filter-item data-practice={d.practice}>
+  <div class="media">
+    <img src={d.image} alt={d.imageAlt} loading="lazy" decoding="async" style={`object-position: ${d.imagePosition}; height: ${tall ? 320 : 300}px`} />
+    <PracticeTag practice={d.practice} />
+  </div>
+  <p class="role">{d.role}</p>
+  <h3>{d.title}</h3>
+  <p class="summary">{d.summary}</p>
+  {showStatus && d.status && <p class="status">{d.status}</p>}
+</a>

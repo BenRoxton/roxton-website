@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Filters from '../../components/Filters.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const counts = { all: projects.length, crc: projects.filter((p) => p.data.practice === 'crc').length, pm: projects.filter((p) => p.data.practice === 'pm').length };
+---
+<Base title="Projects" description="Cladding remediation and development projects by Roxton Group.">
+  <div data-filter-scope>
+    <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} eyebrow="Projects" title="Our work, on site and in planning." lede="Cladding remediation and development projects across London, Surrey and Hampshire." />
+    <section class="on-dark"><div class="wrap" style="padding-bottom: 40px"><Filters counts={counts} label="Filter projects" /></div></section>
+    <section class="wrap" style="padding-top: 72px; padding-bottom: 100px">
+      <div class="project-grid project-grid--lg">
+        {projects.map((p) => <ProjectCard project={p} showStatus tall={false} />)}
+      </div>
+    </section>
+  </div>
+  <CtaBand heading="Have a building or scheme like these?" text="Talk to the team about where it is now and what it needs next." />
+</Base>

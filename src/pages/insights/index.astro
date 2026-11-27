@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const posts = (await getCollection('insights', (p) => !p.data.draft))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
+---
+<Base title="Insights" description="Plain-English guidance on cladding remediation, funding and development.">
+  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights' }]} eyebrow="Insights" title="Plain-English guidance on remediation and development." lede="Funding, regulation and what to do next, from the people running the projects." />
+  <section class="on-dark">
+    <div class="wrap" style="padding-bottom: 100px">
+      <div class="insight-grid">
+        {posts.map((p) => (
+          <a class="card-dark" href={`/insights/${p.id}/`}>
+            <span class="label">{p.data.topic}</span>
+            <span class="card-title">{p.data.title}</span>
+            <span class="card-text">{p.data.summary}</span>
+            <span class="card-more">Read <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand heading="Need advice on your building?" text="Tell us about it and we'll talk you through your options." />
+</Base>

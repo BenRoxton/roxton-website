@@ -1,0 +1,83 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Lockup from '../components/Lockup.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HeroImage from '../components/HeroImage.astro';
+import Credentials from '../components/Credentials.astro';
+import PracticeTag from '../components/PracticeTag.astro';
+import FoundersSplit from '../components/FoundersSplit.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const mq = await getEntry('projects', 'meridian-quays');
+const audiences = [
+  { title: 'Developers', text: 'Experienced client-side leadership for residential and mixed-use schemes.' },
+  { title: 'Landowners', text: "Unlocking a site's value, from feasibility through planning." },
+  { title: 'Investors and funders', text: 'Independent oversight of cost, programme and risk.' },
+];
+const steps = [
+  { title: 'Concept and feasibility', text: 'Testing the brief, the site and the numbers before you commit.' },
+  { title: 'Design team leadership', text: 'Appointing and leading architects, engineers and specialists.' },
+  { title: 'Planning', text: 'Steering the scheme through planning with the right team around it.' },
+  { title: 'Procurement', text: 'Choosing the route and the contractor that fit the scheme.' },
+  { title: 'Delivery to completion', text: 'Controlling cost, quality and programme through to handover.' },
+];
+---
+<Base title="Project management" description="Development project management from people who have run the client side, for developers, landowners and investors.">
+  <PageIntro
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Project management' }]}
+    title="Development project management from people who have run the client side."
+    lede="We lead design teams on residential and mixed-use schemes, from concept through planning to completion, for developers, landowners and investors."
+    button={{ label: 'Discuss a scheme', href: '/contact/' }}>
+    <div slot="above" class="intro-lockup"><Lockup suffix="PM" size="lg" /></div>
+  </PageIntro>
+  <HeroImage src="/images/projects/meridian-quays-day.jpg" alt="CGI of Meridian Quays tower on Greenwich Peninsula" height={600} position="center 25%" caption="Meridian Quays · £160m · 36 storeys" />
+
+  <section class="overlap" aria-label="Who we work for">
+    <div class="wrap overlap-grid">
+      {audiences.map((a) => (
+        <div class="card-dark">
+          <span class="label">For</span>
+          <span class="card-title">{a.title}</span>
+          <span class="card-text">{a.text}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Credentials />
+
+  <section class="wrap section">
+    <div class="rule"></div>
+    <h2 class="h2">The full development lifecycle</h2>
+    <p class="section-intro" style="margin-bottom: 24px">[Service copy to confirm with Ben]</p>
+    <ol class="steps">
+      {steps.map((s, i) => <li><p class="num">{i + 1}</p><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+  </section>
+
+  {mq && (
+    <section class="on-dark">
+      <div class="wrap section feature">
+        <div class="media">
+          <img src="/images/projects/meridian-quays-dusk.jpg" alt="CGI of Meridian Quays at dusk" loading="lazy" style="object-position: center 30%" />
+          <PracticeTag practice="pm" />
+        </div>
+        <div class="text">
+          <div class="rule"></div>
+          <p class="eyebrow" style="letter-spacing: .14em">Featured project</p>
+          <h2>{mq.data.title}</h2>
+          <p>{mq.data.intro}</p>
+          <dl class="facts-list">
+            {mq.data.facts.slice(0, 3).map((f) => <><dt>{f.label}</dt><dd>{f.value}</dd></>)}
+          </dl>
+          <a class="link-strong" href={`/projects/${mq.id}/`}>View the project</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <FoundersSplit />
+
+  <CtaBand heading="Bringing a scheme forward?" text="Talk to us about where it is now and what it needs next." button="Discuss a scheme" />
+</Base>

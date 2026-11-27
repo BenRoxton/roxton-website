@@ -1,0 +1,35 @@
+---
+// Dark intro above the hero image: breadcrumb, title, lede and optional button.
+interface Props {
+  crumbs?: { label: string; href?: string }[];
+  eyebrow?: string;
+  title: string;
+  lede?: string;
+  button?: { label: string; href: string };
+  home?: boolean;
+}
+const { crumbs = [], eyebrow, title, lede, button, home = false } = Astro.props;
+---
+<section class="on-dark">
+  <div class={`wrap intro ${home ? 'intro--home' : ''}`}>
+    {crumbs.length > 0 && (
+      <nav aria-label="Breadcrumb"><p class="crumbs">
+        {crumbs.map((c, i) => (
+          <>{i > 0 && ' / '}{c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</>
+        ))}
+      </p></nav>
+    )}
+    <div class="intro-row">
+      <div class="intro-main">
+        <slot name="above" />
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1>{title}</h1>
+      </div>
+      <div class="intro-side">
+        {lede && <p class="lede">{lede}</p>}
+        <slot name="side" />
+        {button && <a class="btn btn--yellow" href={button.href}>{button.label}</a>}
+      </div>
+    </div>
+  </div>
+</section>

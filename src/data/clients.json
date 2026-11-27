@@ -1,0 +1,9 @@
+{
+  "heading": "Developers and building owners across the UK",
+  "clients": [
+    { "name": "Knight Dragon", "logo": "/images/clients/knight-dragon.png", "height": 66 },
+    { "name": "Vistry Group", "logo": "/images/clients/vistry.png", "height": 58 },
+    { "name": "Fraser Real Estate", "logo": "/images/clients/fraser.png", "height": 50 },
+    { "name": "Centrick", "logo": "/images/clients/centrick.png", "height": 32 }
+  ]
+}

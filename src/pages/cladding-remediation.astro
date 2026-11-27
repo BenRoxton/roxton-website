@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Lockup from '../components/Lockup.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HeroImage from '../components/HeroImage.astro';
+import Credentials from '../components/Credentials.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FoundersSplit from '../components/FoundersSplit.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft && p.data.practice === 'crc')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+
+const audiences = [
+  { title: 'Freeholders and building owners', text: "You're the responsible entity and need a compliant, funded plan." },
+  { title: 'Resident boards (RTM and RMC)', text: 'You volunteer for your building and need someone experienced on your side.' },
+  { title: 'Managing agents', text: 'You need a consultant you can confidently recommend to your clients.' },
+];
+const services = [
+  { title: "Project Management and Employer's Agent", text: 'Senior-led delivery from inception to completion: team structure, procurement, contractor appointment and statutory approvals including Building Regulations, HRB Gateways and Planning.' },
+  { title: 'Project Monitor via the Developer Pledge', text: 'Independent representation of freeholder and leaseholder interests: design review, legal and statutory compliance, and continuous oversight of risk, cost and delivery.' },
+  { title: 'Cost Management', text: 'Cost planning, benchmarking and optioneering informed by wide remediation experience, then active cost control through delivery.' },
+  { title: 'Building Safety', text: 'A clear pathway to Building Safety Act 2022 compliance, through to Completion Certificates, FRAEW and EWS1.' },
+  { title: 'Funding and Cost Recovery', text: 'Cladding Safety Scheme funding strategy, further funding when scope changes, and leading recourse against original contractors and design consultants.' },
+];
+const steps = [
+  { title: 'Assess', text: 'Review building information and the FRAEW; set the route to compliance.' },
+  { title: 'Fund', text: 'CSS applications, developer obligations and recourse.' },
+  { title: 'Design and approve', text: 'Design team, Building Regulations, HRB Gateways.' },
+  { title: 'Procure and deliver', text: 'Tender, appoint, control cost and programme on site.' },
+  { title: 'Certify', text: 'Completion Certificate and EWS1.' },
+];
+---
+<Base title="Cladding remediation" description="Cladding and fire safety remediation, led by senior people. From first appraisal of the external walls to a signed-off, compliant building, including the funding in between.">
+  <PageIntro
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Cladding remediation' }]}
+    title="Cladding and fire safety remediation, led by senior people."
+    lede="We take building owners, resident boards and developers from the first appraisal of the external walls to a signed-off, compliant building, including the funding in between."
+    button={{ label: 'Discuss a building', href: '/contact/' }}>
+    <div slot="above" class="intro-lockup"><Lockup suffix="CRC" size="lg" /></div>
+  </PageIntro>
+  <HeroImage src="/images/projects/woking-scaffold.jpg" alt="Residential block under scaffold during cladding remediation in Woking" height={560} position="center 45%" caption="Woking · Project Monitor" />
+
+  <section class="overlap" aria-label="Who we help">
+    <div class="wrap overlap-grid">
+      {audiences.map((a) => (
+        <div class="card-dark">
+          <span class="label">For</span>
+          <span class="card-title">{a.title}</span>
+          <span class="card-text">{a.text}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <Credentials />
+
+  <section class="wrap section" style="padding-bottom: 60px">
+    <div class="rule"></div>
+    <h2 class="h2">What we do</h2>
+    <p class="section-intro" style="margin-bottom: 24px">Five services, one accountable team. Appoint us for the whole project or the part you need.</p>
+    <div class="service-list">
+      {services.map((s, i) => (
+        <div class="service-row">
+          <p class="num">{String(i + 1).padStart(2, '0')}</p>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top: 40px">
+    <div class="rule"></div>
+    <h2 class="h2" style="margin-bottom: 40px">How a remediation project runs</h2>
+    <ol class="steps">
+      {steps.map((s, i) => <li><p class="num">{i + 1}</p><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="band-callout">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow eyebrow--yellow" style="letter-spacing: .14em">Now open to buildings under 11 metres</p>
+        <h2>Could your building qualify for Cladding Safety Scheme funding?</h2>
+        <p>Tell us about the height, number of homes, your FRAEW and who is responsible, and we'll tell you where you stand.</p>
+      </div>
+      <a class="btn btn--yellow" href="/contact/">Ask about eligibility</a>
+    </div>
+  </section>
+
+  <section class="on-dark">
+    <div class="wrap section">
+      <div class="section-head">
+        <div><div class="rule"></div><h2 class="h2">Remediation projects</h2></div>
+        <a class="link-strong" href="/projects/">All projects</a>
+      </div>
+      <div class="project-grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+    </div>
+  </section>
+
+  <FoundersSplit />
+
+  <CtaBand heading="Responsible for a building with cladding concerns?" text="Tell us about it. In a first call we'll talk through your obligations, the likely funding route and the next steps." button="Discuss a building" />
+</Base>

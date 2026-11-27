@@ -1,0 +1,166 @@
+# Pages CMS configuration (https://pagescms.org)
+# Sign in at app.pagescms.org with GitHub, open this repo, and these
+# sections appear as simple forms. Saving commits to GitHub and Netlify
+# rebuilds the site in about a minute.
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    view:
+      fields: [title, practice, status, featured, order]
+      primary: title
+      sort: [order, title]
+    fields:
+      - { name: title, label: Project name, type: string, required: true }
+      - name: practice
+        label: Practice
+        type: select
+        options: { values: [{ value: crc, label: Cladding remediation (CRC) }, { value: pm, label: Project management (PM) }] }
+        required: true
+      - name: template
+        label: Page style
+        type: select
+        default: standard
+        options: { values: [{ value: standard, label: Standard project page }, { value: case-study, label: Long-form case study }] }
+      - { name: headline, label: Case study headline (long-form only), type: string }
+      - { name: role, label: Our role (shown above the name on cards), type: string, required: true }
+      - { name: summary, label: One-line summary for cards, type: string, required: true }
+      - { name: status, label: Status line (e.g. On site to June 2028), type: string }
+      - { name: intro, label: Intro beside the page title, type: text, required: true }
+      - { name: image, label: Card image, type: image, required: true }
+      - { name: imageAlt, label: Card image description (for accessibility), type: string, required: true }
+      - { name: imagePosition, label: Card image focus (e.g. center 30%), type: string, default: center }
+      - { name: heroImage, label: Large page image (optional, defaults to card image), type: image }
+      - { name: heroAlt, label: Large image description, type: string }
+      - { name: heroPosition, label: Large image focus, type: string, default: center 40% }
+      - name: facts
+        label: Key facts
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - name: stages
+        label: Where it is now
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Stage, type: string }
+          - name: state
+            label: State
+            type: select
+            options: { values: [{ value: done, label: Done }, { value: current, label: Current }, { value: next, label: Still to come }] }
+          - { name: note, label: Note (optional), type: string }
+      - { name: lead, label: Project lead, type: string }
+      - { name: leadRole, label: Project lead role, type: string }
+      - name: gallery
+        label: Gallery
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Image, type: image }
+          - { name: alt, label: Description, type: string }
+          - { name: position, label: Focus, type: string }
+      - { name: quote, label: Quote, type: text }
+      - { name: quoteBy, label: Quote attribution, type: string }
+      - { name: featured, label: Show on homepage, type: boolean, default: false }
+      - { name: order, label: Order (lower comes first), type: number, default: 100 }
+      - { name: draft, label: Hide from site (draft), type: boolean, default: false }
+      - { name: body, label: Page content, type: rich-text }
+
+  - name: people
+    label: People
+    type: collection
+    path: src/content/people
+    view: { fields: [name, role, order], primary: name, sort: [order] }
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: role, label: Job title, type: string, required: true }
+      - { name: founder, label: Founder (shown in the large cards), type: boolean, default: false }
+      - { name: short, label: One line for the homepage, type: string, required: true }
+      - { name: bio, label: Bio, type: text, required: true }
+      - { name: photo, label: Photo, type: image, required: true }
+      - { name: photoPosition, label: Photo focus, type: string, default: center 20% }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: email, label: Email, type: string }
+      - { name: order, label: Order, type: number, default: 100 }
+
+  - name: insights
+    label: Insights
+    type: collection
+    path: src/content/insights
+    view: { fields: [title, topic, date, draft], primary: title, sort: [date] }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: topic, label: Topic (e.g. Funding), type: string, required: true }
+      - name: practice
+        label: Practice
+        type: select
+        default: crc
+        options: { values: [{ value: crc, label: CRC }, { value: pm, label: PM }] }
+      - { name: date, label: Date, type: date }
+      - { name: author, label: Author, type: string }
+      - { name: authorRole, label: Author role, type: string }
+      - { name: readingTime, label: Reading time, type: string }
+      - { name: summary, label: Summary, type: text, required: true }
+      - { name: image, label: Header image, type: image }
+      - { name: imageAlt, label: Header image description, type: string }
+      - { name: draft, label: Draft (hidden), type: boolean, default: false }
+      - { name: body, label: Article, type: rich-text }
+
+  - name: home
+    label: Homepage text
+    type: file
+    path: src/data/home.json
+    format: json
+    fields:
+      - { name: eyebrow, label: Small label above headline, type: string }
+      - { name: headline, label: Headline, type: string }
+      - { name: lede, label: Intro line, type: text }
+      - { name: heroImage, label: Main image, type: image }
+      - { name: heroAlt, label: Main image description, type: string }
+      - { name: heroCaption, label: Image caption flag, type: string }
+      - { name: crcCard, label: CRC card text, type: text }
+      - { name: pmCard, label: PM card text, type: text }
+      - { name: teamHeading, label: Team section heading, type: string }
+      - { name: ctaHeading, label: Yellow band heading, type: string }
+      - { name: ctaText, label: Yellow band text, type: text }
+
+  - name: clients
+    label: Client logos
+    type: file
+    path: src/data/clients.json
+    format: json
+    fields:
+      - { name: heading, label: Heading, type: string }
+      - name: clients
+        label: Clients
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Client name, type: string }
+          - { name: logo, label: Logo (one colour, transparent PNG or SVG), type: image }
+          - { name: height, label: Logo height in pixels (to balance sizes), type: number }
+
+  - name: settings
+    label: Contact details
+    type: file
+    path: src/data/settings.json
+    format: json
+    fields:
+      - { name: phone, label: Phone (as shown), type: string }
+      - { name: phoneHref, label: Phone digits only, type: string }
+      - { name: email, label: Enquiries email, type: string }
+      - { name: addressLine1, label: Address line 1, type: string }
+      - { name: addressLine2, label: Address line 2, type: string }
+      - { name: companyNumber, label: Company number, type: string }
+      - { name: credentials, label: Credentials, type: string, list: true }
+      - { name: coverage, label: Coverage line, type: string }
+      - { name: office, label: Office line, type: string }
+      - { name: linkedin, label: Company LinkedIn, type: string }

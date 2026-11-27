@@ -1,0 +1,5 @@
+---
+interface Props { practice: 'crc' | 'pm' }
+const { practice } = Astro.props;
+---
+<span class={`tag tag--${practice}`}>ROXTON | {practice.toUpperCase()}</span>

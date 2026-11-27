@@ -1,0 +1,8 @@
+---
+interface Props { src: string; alt: string; height?: number; position?: string; caption?: string; eager?: boolean }
+const { src, alt, height = 600, position = 'center 40%', caption, eager = true } = Astro.props;
+---
+<section class="hero-img" style={`--h: ${height}px`}>
+  <img src={src} alt={alt} style={`object-position: ${position}`} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  {caption && <p class="hero-flag">{caption}</p>}
+</section>

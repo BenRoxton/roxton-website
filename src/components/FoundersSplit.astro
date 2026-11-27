@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+const founders = (await getCollection('people', (p) => p.data.founder)).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="wrap section">
+  <div class="founders-split">
+    <div>
+      <div class="rule"></div>
+      <h2 class="h2--sm" style="margin-bottom: 14px">You'll work with the founders.</h2>
+      <p class="muted" style="margin-bottom: 20px">Charlie led large residential schemes as a Partner at Gardiner &amp; Theobald. Ben was a Director at Berkeley, Crest Nicholson and Regal London. Between them, they've seen projects from both sides of the table.</p>
+      <a class="link-strong" href="/people/">Meet the team</a>
+    </div>
+    <div class="pair">
+      {founders.map((p) => (
+        <div>
+          <img src={p.data.photo} alt={p.data.name} loading="lazy" style={`object-position: ${p.data.photoPosition}`} />
+          <p class="name">{p.data.name}</p>
+          <p class="role">{p.data.role}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

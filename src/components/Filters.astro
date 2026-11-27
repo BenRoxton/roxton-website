@@ -1,0 +1,22 @@
+---
+// Practice filter chips. Works on any [data-filter-item][data-practice] inside the same [data-filter-scope].
+interface Props { counts?: { all: number; crc: number; pm: number }; label?: string }
+const { counts, label = 'Filter projects by practice' } = Astro.props;
+const n = (k: 'all' | 'crc' | 'pm') => (counts ? ` (${counts[k]})` : '');
+---
+<div class="filters" role="group" aria-label={label}>
+  <button type="button" class="chip" data-filter="all" aria-pressed="true">All{n('all')}</button>
+  <button type="button" class="chip" data-filter="crc" aria-pressed="false">Cladding remediation{counts ? n('crc') : ' (CRC)'}</button>
+  <button type="button" class="chip" data-filter="pm" aria-pressed="false">Project management{counts ? n('pm') : ' (PM)'}</button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter-scope]').forEach((scope) => {
+    const chips = scope.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = scope.querySelectorAll<HTMLElement>('[data-filter-item]');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+      items.forEach((i) => { i.hidden = f !== 'all' && i.dataset.practice !== f; });
+    }));
+  });
+</script>

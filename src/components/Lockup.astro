@@ -1,0 +1,6 @@
+---
+// The Roxton lockup: ROXTON | GROUP, CRC or PM
+interface Props { suffix?: string; size?: 'sm' | 'md' | 'lg' | 'tag'; class?: string }
+const { suffix = 'GROUP', size = 'md', class: cls = '' } = Astro.props;
+---
+<span class={`lockup ${size !== 'md' ? `lockup--${size}` : ''} ${cls}`}><b>ROXTON</b><span aria-hidden="true"></span><i>{suffix}</i></span>

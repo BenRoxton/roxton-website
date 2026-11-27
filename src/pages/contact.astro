@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HeroImage from '../components/HeroImage.astro';
+import settings from '../data/settings.json';
+const hasEmail = settings.email && !settings.email.startsWith('[');
+---
+<Base title="Contact" description="Talk to Roxton Group about your building or scheme.">
+  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} eyebrow="Contact" title="Talk to us about your building or scheme." lede="Whether it's a cladding question or a new development, a first conversation costs nothing and commits you to nothing. [Confirm]" />
+  <HeroImage src="/images/projects/old-street-facade.jpg" alt="Old Street facade" height={380} position="center 45%" caption="Old Street" />
+
+  <section class="overlap">
+    <div class="wrap contact-grid">
+      <div class="form-card">
+        <!-- Netlify Forms: submissions appear in the Netlify dashboard and can be emailed to the team -->
+        <form class="form" name="enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company-website">
+          <input type="hidden" name="form-name" value="enquiry" />
+          <p class="visually-hidden"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off" /></label></p>
+          <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="org">Organisation <span class="opt">(optional)</span></label><input id="org" name="organisation" type="text" autocomplete="organization" /></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="who">I am a</label>
+            <select id="who" name="i-am-a">
+              <option>Freeholder or building owner</option><option>RTM or RMC director</option><option>Managing agent</option>
+              <option>Developer</option><option>Housing provider</option><option>Other</option>
+            </select>
+          </div>
+          <fieldset class="field"><legend>This is about</legend>
+            <label class="radio"><input type="radio" name="practice" value="Cladding remediation (CRC)" checked /> Cladding remediation (CRC)</label>
+            <label class="radio"><input type="radio" name="practice" value="Project management (PM)" /> Project management (PM)</label>
+          </fieldset>
+          <div class="field field--full"><label for="msg">Tell us about the building or scheme</label><textarea id="msg" name="message" rows="5" required></textarea></div>
+          <div class="field--full" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+            <button class="btn btn--slate" type="submit" style="padding: 15px 28px">Send enquiry</button>
+            <p class="form-note">We'll only use your details to reply. See our <a href="/privacy/">privacy notice</a>.</p>
+          </div>
+        </form>
+      </div>
+      <div class="details-card">
+        <p class="label">Call</p>
+        <p class="value big"><a href={`tel:${settings.phoneHref}`}>{settings.phone}</a></p>
+        <p class="label">Email</p>
+        <p class="value">{hasEmail ? <a href={`mailto:${settings.email}`}>{settings.email}</a> : settings.email}</p>
+        <p class="label">Office</p>
+        <p class="value">{settings.addressLine1}<br />{settings.addressLine2}</p>
+        <p style="color: var(--soft-dark); font-size: 15px">Every enquiry is read by a founder, usually within one working day. [Confirm]</p>
+      </div>
+    </div>
+  </section>
+</Base>

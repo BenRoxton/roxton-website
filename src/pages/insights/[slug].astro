@@ -1,0 +1,62 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import HeroImage from '../../components/HeroImage.astro';
+import Lockup from '../../components/Lockup.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', (p) => !p.data.draft);
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+const { post } = Astro.props;
+const d = post.data;
+const { Content } = await render(post);
+const more = (await getCollection('insights', (p) => !p.data.draft && p.id !== post.id)).slice(0, 3);
+const date = d.date ? d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '[Date]';
+const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean).join(' · ');
+---
+<Base title={d.title} description={d.summary} image={d.image}>
+  <PageIntro crumbs={[{ label: 'Insights', href: '/insights/' }, { label: d.topic }]} eyebrow={`Insights · ${d.topic}`} title={d.title}>
+    <p slot="side" class="lede" style="font-size: 15px; font-weight: 400">{meta}</p>
+  </PageIntro>
+  {d.image && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position="center 50%" />}
+
+  <div class="wrap content-split" style="padding-top: 88px; padding-bottom: 100px; gap: 72px">
+    <article class="main prose"><Content /></article>
+    <aside class="sticky">
+      <div class="box--raised">
+        <Lockup suffix={d.practice.toUpperCase()} size="sm" />
+        <p class="title">{d.practice === 'crc' ? 'Could your building qualify?' : 'Bringing a scheme forward?'}</p>
+        <p class="text">Talk it through with the team. A first conversation commits you to nothing.</p>
+        <a class="btn btn--yellow" href="/contact/">Talk to us</a>
+      </div>
+      {d.author && (
+        <div class="box">
+          <p class="label">Written by</p>
+          <p style="font-weight: 600">{d.author}</p>
+          {d.authorRole && <p class="muted" style="font-size: 14px">{d.authorRole}</p>}
+        </div>
+      )}
+    </aside>
+  </div>
+
+  {more.length > 0 && (
+    <section class="on-dark">
+      <div class="wrap" style="padding-top: 88px; padding-bottom: 88px">
+        <div class="rule"></div>
+        <h2 class="h2--sm" style="margin-bottom: 36px">More insights</h2>
+        <div class="insight-grid">
+          {more.map((p) => (
+            <a class="card-dark" href={`/insights/${p.id}/`}>
+              <span class="label">{p.data.topic}</span>
+              <span class="card-title">{p.data.title}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <CtaBand heading="Need advice on your building?" text="Tell us about it and we'll talk you through your options." />
+</Base>

@@ -1,0 +1,126 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import HeroImage from '../../components/HeroImage.astro';
+import PracticeTag from '../../components/PracticeTag.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft);
+  return projects.map((p) => ({ params: { slug: p.id }, props: { project: p } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content, headings } = await render(project);
+const isCase = d.template === 'case-study';
+const toc = headings.filter((h) => h.depth === 2);
+
+const more = (await getCollection('projects', (p) => !p.data.draft && p.id !== project.id && p.data.practice === d.practice))
+  .sort((a, b) => a.data.order - b.data.order).slice(0, 3);
+const practiceName = d.practice === 'crc' ? 'remediation' : 'development';
+const cta = d.practice === 'crc'
+  ? { heading: 'Responsible for a building like this?', text: "Tell us about it and we'll talk you through the next step.", button: 'Discuss a building' }
+  : { heading: 'Bringing a scheme like this forward?', text: 'Talk to us about where it is now and what it needs next.', button: 'Discuss a scheme' };
+const serviceHref = d.practice === 'crc' ? '/cladding-remediation/' : '/project-management/';
+---
+<Base title={d.title} description={d.intro} image={d.heroImage ?? d.image}>
+  <PageIntro
+    crumbs={[{ label: 'Projects', href: '/projects/' }, ...(isCase ? [{ label: 'Case studies' }] : []), { label: d.title }]}
+    title={isCase && d.headline ? d.headline : d.title}
+    lede={d.intro}>
+    <div slot="above" class="intro-tags">
+      <PracticeTag practice={d.practice} />
+      {isCase && <span class="eyebrow eyebrow--yellow" style="margin: 0">Case study</span>}
+    </div>
+  </PageIntro>
+  <HeroImage src={d.heroImage ?? d.image} alt={d.heroAlt ?? d.imageAlt} height={620} position={d.heroPosition} />
+
+  {d.facts.length > 0 && (
+    <section class="overlap" aria-label="Key facts">
+      <div class="wrap overlap-grid" style="--min: 150px">
+        {d.facts.map((f) => (
+          <div class="card-dark card-dark--fact">
+            <span class="label">{f.label}</span>
+            <span class={`fact-value ${f.value.length > 22 ? 'fact-value--long' : ''}`}>{f.value}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <div class="wrap content-split" style="padding-top: 96px; padding-bottom: 96px">
+    <article class="main prose">
+      <Content />
+    </article>
+
+    <aside class={isCase ? 'sticky' : ''}>
+      {isCase && toc.length > 1 && (
+        <nav class="box toc" aria-label="In this case study">
+          <p class="label">In this case study</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      {d.stages.length > 0 && (
+        <div class="box--dark">
+          <p class="label" style="margin-bottom: 14px">Where it is now</p>
+          <ol class="stage-list">
+            {d.stages.map((s) => (
+              <li><span class={`dot ${s.state === 'next' ? 'dot--next' : ''}`} aria-hidden="true"></span>
+                <span>{s.name}{s.note && <span class="note"> · {s.note}</span>}</span></li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {d.lead && (
+        <div class="box">
+          <p class="label">Project lead</p>
+          <p style="font-weight: 600">{d.lead}</p>
+          {d.leadRole && <p class="muted" style="font-size: 14px">{d.leadRole}</p>}
+        </div>
+      )}
+      {isCase && (
+        <div class="box--raised">
+          <p class="title" style="margin-top: 0">{cta.heading}</p>
+          <p class="text">Talk to the team about your obligations, funding and next steps.</p>
+          <a class="btn btn--yellow" href="/contact/">{cta.button}</a>
+        </div>
+      )}
+      <a class="link-strong" href={serviceHref}>About our {d.practice === 'crc' ? 'cladding remediation' : 'project management'} services</a>
+    </aside>
+  </div>
+
+  {d.gallery.length > 0 && (
+    <section class="wrap" style="padding-bottom: 100px">
+      <div class="gallery">
+        {d.gallery.map((g) => <img src={g.src} alt={g.alt} loading="lazy" style={g.position ? `object-position: ${g.position}` : ''} />)}
+      </div>
+    </section>
+  )}
+
+  {d.quote && (
+    <section class="quote">
+      <div class="wrap">
+        <p class="mark" aria-hidden="true">“</p>
+        <blockquote>{d.quote}</blockquote>
+        {d.quoteBy && <cite>{d.quoteBy}</cite>}
+      </div>
+    </section>
+  )}
+
+  {more.length > 0 && (
+    <section class="on-dark">
+      <div class="wrap section">
+        <div class="section-head">
+          <div><div class="rule"></div><h2 class="h2">More {practiceName} projects</h2></div>
+          <a class="link-strong" href="/projects/">All projects</a>
+        </div>
+        <div class="project-grid">{more.map((p) => <ProjectCard project={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <CtaBand heading={cta.heading} text={cta.text} button={cta.button} />
+</Base>

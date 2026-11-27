@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import HeroImage from '../components/HeroImage.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+const founders = people.filter((p) => p.data.founder);
+const team = people.filter((p) => !p.data.founder);
+---
+<Base title="People" description="A senior team from the developer's side of the table.">
+  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'People' }]} eyebrow="People" title="A senior team from the developer's side of the table." lede="Experience from Gardiner & Theobald, Berkeley, Crest Nicholson and Regal London, across both practices." />
+  <HeroImage src="/images/site/team-reviewing-facade.jpg" alt="Roxton team on site reviewing remediation works" height={520} position="center 55%" caption="North Greenwich" />
+
+  <section class="overlap" aria-label="Founders">
+    <div class="wrap overlap-grid" style="--min: 420px">
+      {founders.map((p) => (
+        <div class="card-dark founder-card">
+          <img src={p.data.photo} alt={p.data.name} style={`object-position: ${p.data.photoPosition}`} />
+          <span class="label">{p.data.role}</span>
+          <span class="name">{p.data.name}</span>
+          <span class="card-text">{p.data.bio}</span>
+          {(p.data.linkedin || p.data.email) && (
+            <span class="links">
+              {p.data.linkedin && <a href={p.data.linkedin} rel="noopener">LinkedIn</a>}
+              {p.data.email && <a href={`mailto:${p.data.email}`}>Email</a>}
+            </span>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {team.length > 0 && (
+    <section class="wrap section">
+      <div class="rule"></div>
+      <h2 class="h2" style="margin-bottom: 40px">The team</h2>
+      <div class="team-grid">
+        {team.map((p) => (
+          <div class="team-card">
+            <img src={p.data.photo} alt={p.data.name} loading="lazy" style={`object-position: ${p.data.photoPosition}`} />
+            <div class="body">
+              <p class="label">{p.data.role}</p>
+              <h3>{p.data.name}</h3>
+              <p>{p.data.bio}</p>
+              {p.data.linkedin && <a class="link-strong" href={p.data.linkedin} rel="noopener">LinkedIn</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CtaBand heading="Talk to the people who run the projects" text="Every enquiry goes to a founder." />
+</Base>

@@ -1,0 +1,17 @@
+---
+import settings from '../data/settings.json';
+interface Props { heading: string; text: string; button?: string; href?: string }
+const { heading, text, button = 'Talk to us', href = '/contact/' } = Astro.props;
+---
+<section class="cta-band">
+  <div class="wrap">
+    <div class="text">
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--slate" href={href}>{button}</a>
+      <a class="btn btn--outline" href={`tel:${settings.phoneHref}`}>{settings.phone}</a>
+    </div>
+  </div>
+</section>
