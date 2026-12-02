@@ -8,8 +8,8 @@ import '../styles/global.css';
 import Lockup from '../components/Lockup.astro';
 import settings from '../data/settings.json';
 
-interface Props { title: string; description?: string; image?: string }
-const { title, description = 'Senior-led cladding remediation and development project management, from Roxton Group.', image = '/images/site/team-on-site-hivis.jpg' } = Astro.props;
+interface Props { title: string; description?: string; image?: string; dark?: boolean }
+const { dark = false, title, description = 'Senior-led cladding remediation and development project management, from Roxton Group.', image = '/images/site/team-on-site-hivis.jpg' } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
   { href: '/cladding-remediation/', label: 'Cladding Remediation' },
@@ -51,7 +51,7 @@ const canonical = new URL(path, Astro.site);
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" class={dark ? 'main--dark' : undefined}>
     <slot />
   </main>
 
