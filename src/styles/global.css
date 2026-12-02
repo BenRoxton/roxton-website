@@ -24,8 +24,11 @@
   --wrap: 1280px;
   --gutter: 32px;
   --overlap: 96px;
-  --font: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font: 'Poppins', 'Poppins Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+
+/* Metric-matched stand-in while Poppins loads, so text doesn't jump when it swaps in */
+@font-face { font-family: 'Poppins Fallback'; src: local('Arial'), local('Helvetica'), local('Liberation Sans'); size-adjust: 112.16%; ascent-override: 93.62%; descent-override: 31.21%; line-gap-override: 8.92%; }
 
 *, *::before, *::after { box-sizing: border-box; }
 
