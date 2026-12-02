@@ -16,7 +16,6 @@ const nav = [
   { href: '/project-management/', label: 'Project Management' },
   { href: '/projects/', label: 'Projects' },
   { href: '/people/', label: 'People' },
-  { href: '/insights/', label: 'Insights' },
 ];
 const fullTitle = path === '/' ? 'Roxton Group | Cladding remediation and development project management' : `${title} | Roxton Group`;
 const canonical = new URL(path, Astro.site);
@@ -29,7 +28,10 @@ const canonical = new URL(path, Astro.site);
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#2C3A45" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />

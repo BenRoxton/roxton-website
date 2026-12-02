@@ -8,6 +8,7 @@ readingTime: 5 min read
 summary: Since 17 August 2026, the Cladding Safety Scheme has been open to some buildings under 11 metres. Here is what that means and what to do first.
 image: /images/projects/old-street-scaffold.jpg
 imageAlt: Old Street building under scaffold for facade remediation
+draft: true
 ---
 
 <p class="lead">Since 17 August 2026, the Cladding Safety Scheme has been open to some buildings under 11 metres. If you're responsible for a lower-rise block, here is what that means and what to do first.</p>

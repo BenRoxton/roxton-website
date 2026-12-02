@@ -11,6 +11,7 @@ const posts = (await getCollection('insights', (p) => !p.data.draft))
   <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights' }]} eyebrow="Insights" title="Plain-English guidance on remediation and development." lede="Funding, regulation and what to do next, from the people running the projects." />
   <section class="on-dark">
     <div class="wrap" style="padding-bottom: 100px">
+      {posts.length === 0 && <p class="lede" style="padding-top: 8px">Articles are on their way. In the meantime, <a href="/contact/" style="color: var(--yellow)">talk to us</a> about your building or scheme.</p>}
       <div class="insight-grid">
         {posts.map((p) => (
           <a class="card-dark" href={`/insights/${p.id}/`}>
