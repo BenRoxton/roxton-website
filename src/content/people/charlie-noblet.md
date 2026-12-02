@@ -1,12 +1,12 @@
 ---
 name: Charlie Noblet MRICS
-role: Founder
+role: Operations Director
 founder: true
 short: Founder · former Partner, Gardiner & Theobald
-bio: Former Partner at Gardiner & Theobald, leading cost and project management on large residential schemes. [Bio to confirm]
+bio: Charlie oversees Roxton’s remediation projects, guiding clients through every stage of building safety remediation. He brings more than 20 years’ experience leading complex residential projects, most recently as a Partner at Gardiner & Theobald.
 photo: /images/people/charlie-noblet.jpg
 photoPosition: center 25%
 linkedin: ""
 email: ""
-order: 1
+order: 2
 ---

@@ -1,0 +1,59 @@
+---
+// Homepage team carousel: swipe or scroll sideways, arrows on larger screens, no autoplay.
+import { getCollection } from 'astro:content';
+interface Props { heading: string }
+const { heading } = Astro.props;
+const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="wrap section team-carousel" aria-labelledby="team-heading">
+  <div class="section-head" style="margin-bottom: 40px">
+    <div>
+      <div class="rule"></div>
+      <h2 id="team-heading" class="h2" style="max-width: 720px">{heading}</h2>
+    </div>
+    <div class="carousel-controls">
+      <a class="link-strong" href="/people/">Meet the team</a>
+      <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous team members" disabled><span aria-hidden="true">←</span></button>
+      <button type="button" class="carousel-btn" data-dir="1" aria-label="Next team members"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+  <ul class="carousel-track" tabindex="0" aria-label="Our team">
+    {people.map((p) => (
+      <li class="person">
+        <a href="/people/" class="person-link">
+          <img src={p.data.photo} alt={p.data.name} loading="lazy" style={`object-position: ${p.data.photoPosition}`} />
+          <h3>{p.data.name}</h3>
+          <p>{p.data.short}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <div class="carousel-progress" aria-hidden="true"><span></span></div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.team-carousel').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.carousel-track')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-dir="-1"]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-dir="1"]')!;
+    const bar = root.querySelector<HTMLElement>('.carousel-progress span')!;
+    const step = () => {
+      const item = track.querySelector<HTMLElement>('li');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+      return item ? item.offsetWidth + gap : track.clientWidth;
+    };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      const visible = track.clientWidth / track.scrollWidth;
+      bar.style.width = `${Math.min(100, visible * 100)}%`;
+      bar.style.marginLeft = `${max > 0 ? (track.scrollLeft / track.scrollWidth) * 100 : 0}%`;
+    };
+    [prev, next].forEach((b) => b.addEventListener('click', () => {
+      track.scrollBy({ left: Number(b.dataset.dir) * step(), behavior: 'smooth' });
+    }));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

@@ -8,11 +8,11 @@ import Credentials from '../components/Credentials.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Filters from '../components/Filters.astro';
 import CtaBand from '../components/CtaBand.astro';
+import TeamCarousel from '../components/TeamCarousel.astro';
 import home from '../data/home.json';
 import clients from '../data/clients.json';
 
 const featured = (await getCollection('projects', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
-const people = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Home">
   <PageIntro home eyebrow={home.eyebrow} title={home.headline} lede={home.lede} button={{ label: 'Talk to us', href: '/contact/' }} />
@@ -65,19 +65,7 @@ const people = (await getCollection('people')).sort((a, b) => a.data.order - b.d
     </div>
   </section>
 
-  <section class="wrap section">
-    <div class="rule"></div>
-    <h2 class="h2" style="margin-bottom: 48px; max-width: 720px">{home.teamHeading}</h2>
-    <div class="people-grid">
-      {people.map((p) => (
-        <div class="person">
-          <img src={p.data.photo} alt={p.data.name} loading="lazy" style={`object-position: ${p.data.photoPosition}`} />
-          <h3>{p.data.name}</h3>
-          <p>{p.data.short}</p>
-        </div>
-      ))}
-    </div>
-  </section>
+  <TeamCarousel heading={home.teamHeading} />
 
   <CtaBand heading={home.ctaHeading} text={home.ctaText} button="Discuss a building" />
 </Base>
