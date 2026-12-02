@@ -177,8 +177,8 @@ a.card-dark:hover .card-title { color: var(--yellow); }
 @media (max-width: 700px) { .section { padding-top: 72px; padding-bottom: 72px; } }
 
 /* ---------- Project cards ---------- */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 24px; }
-.project-grid--lg { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 48px 32px; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); gap: 24px; }
+.project-grid--lg { grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 48px 32px; }
 .project-card { display: block; text-decoration: none; color: inherit; }
 .project-card:hover { color: inherit; }
 .project-card .media { position: relative; overflow: hidden; background: var(--slate-raised); }
@@ -359,7 +359,7 @@ a.card-dark:hover .card-title { color: var(--yellow); }
 .quote cite { font-style: normal; font-size: 14px; color: var(--muted); }
 
 /* ---------- Insights listing ---------- */
-.insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 6px; }
+.insight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 6px; }
 
 /* ---------- Contact form ---------- */
 .contact-grid { position: relative; margin-top: calc(var(--overlap) * -1); padding-bottom: 100px; display: flex; flex-wrap: wrap; gap: 6px; }
