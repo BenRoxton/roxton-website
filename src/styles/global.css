@@ -328,7 +328,7 @@ a.card-dark:hover .card-title { color: var(--yellow); }
 .contact-grid { position: relative; margin-top: calc(var(--overlap) * -1); padding-bottom: 100px; display: flex; flex-wrap: wrap; gap: 6px; }
 .form-card { flex: 2 1 min(560px, 100%); min-width: 0; background: var(--white); border-top: 4px solid var(--yellow); padding: 40px; color: var(--slate); }
 .details-card { flex: 1 1 min(300px, 100%); background: var(--slate-raised); border-top: 4px solid var(--yellow); padding: 40px; color: var(--white); }
-.details-card .label { margin-bottom: 4px; }
+.details-card .label { margin-bottom: 4px; color: var(--yellow); }
 .details-card .value { margin-bottom: 22px; }
 .details-card .big { font-size: 22px; font-weight: 600; }
 .details-card a { color: var(--white); }

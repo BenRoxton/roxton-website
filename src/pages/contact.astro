@@ -6,7 +6,7 @@ import settings from '../data/settings.json';
 const hasEmail = settings.email && !settings.email.startsWith('[');
 ---
 <Base title="Contact" description="Talk to Roxton Group about your building or scheme.">
-  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} eyebrow="Contact" title="Talk to us about your building or scheme." lede="Whether it's a cladding question or a new development, a first conversation costs nothing and commits you to nothing. [Confirm]" />
+  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} eyebrow="Contact" title="Talk to us about your building or scheme." lede="Whether it's a cladding question or a new development, a first conversation costs nothing and commits you to nothing." />
   <HeroImage src="/images/projects/old-street-facade.jpg" alt="Old Street facade" height={380} position="center 45%" caption="Old Street" />
 
   <section class="overlap">
@@ -44,7 +44,7 @@ const hasEmail = settings.email && !settings.email.startsWith('[');
         <p class="value">{hasEmail ? <a href={`mailto:${settings.email}`}>{settings.email}</a> : settings.email}</p>
         <p class="label">Office</p>
         <p class="value">{settings.addressLine1}<br />{settings.addressLine2}</p>
-        <p style="color: var(--soft-dark); font-size: 15px">Every enquiry is read by a founder, usually within one working day. [Confirm]</p>
+        <p style="color: var(--soft-dark); font-size: 15px">Every enquiry is read by a founder, usually within one working day.</p>
       </div>
     </div>
   </section>
