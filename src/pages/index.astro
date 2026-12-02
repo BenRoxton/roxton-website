@@ -60,7 +60,7 @@ const people = (await getCollection('people')).sort((a, b) => a.data.order - b.d
         <a class="link-strong" href="/projects/">See their projects</a>
       </div>
       <ul class="client-grid">
-        {clients.clients.map((c) => <li><img src={c.logo} alt={c.name} loading="lazy" style={`height: ${c.height}px`} /></li>)}
+        {clients.clients.map((c) => <li><img src={c.logo} alt={c.name} loading="lazy" style={`max-height: ${c.height}px`} /></li>)}
       </ul>
     </div>
   </section>

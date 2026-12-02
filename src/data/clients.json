@@ -1,9 +1,40 @@
 {
   "heading": "Developers and building owners across the UK",
   "clients": [
-    { "name": "Knight Dragon", "logo": "/images/clients/knight-dragon.png", "height": 66 },
-    { "name": "Vistry Group", "logo": "/images/clients/vistry.png", "height": 58 },
-    { "name": "Fraser Real Estate", "logo": "/images/clients/fraser.png", "height": 50 },
-    { "name": "Centrick", "logo": "/images/clients/centrick.png", "height": 32 }
+    {
+      "name": "Knight Dragon",
+      "logo": "/images/clients/knight-dragon.png",
+      "height": 66
+    },
+    {
+      "name": "Vistry Group",
+      "logo": "/images/clients/vistry.png",
+      "height": 58
+    },
+    {
+      "name": "Fraser Real Estate",
+      "logo": "/images/clients/fraser.png",
+      "height": 50
+    },
+    {
+      "name": "Essendi",
+      "logo": "/images/clients/essendi.png",
+      "height": 46
+    },
+    {
+      "name": "Centrick",
+      "logo": "/images/clients/centrick.png",
+      "height": 32
+    },
+    {
+      "name": "Peninsula Management",
+      "logo": "/images/clients/peninsula.png",
+      "height": 36
+    },
+    {
+      "name": "Barratt Redrow",
+      "logo": "/images/clients/barratt-redrow.png",
+      "height": 52
+    }
   ]
 }
