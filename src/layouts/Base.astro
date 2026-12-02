@@ -74,6 +74,9 @@ const canonical = new URL(path, Astro.site);
 
   <script>
     const header = document.querySelector('.site-header');
+    const onScroll = () => header?.toggleAttribute('data-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     const toggle = header?.querySelector<HTMLButtonElement>('.nav-toggle');
     toggle?.addEventListener('click', () => {
       const open = toggle.getAttribute('aria-expanded') !== 'true';
