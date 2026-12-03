@@ -107,17 +107,16 @@ a, button { transition: color .15s ease, background-color .15s ease, border-colo
 
 /* ---------- Header ---------- */
 .site-header { background: var(--slate); position: sticky; top: 0; z-index: 50; transition: box-shadow .2s ease; }
-.site-header .wrap { transition: padding .2s ease; }
 .site-header[data-scrolled] { box-shadow: 0 2px 16px rgba(20, 28, 34, .35); }
-.site-header[data-scrolled] .wrap { padding-top: 12px; padding-bottom: 12px; }
 .site-header .wrap { padding-top: 20px; padding-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
 .site-header .home-link { text-decoration: none; }
 .main-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; font-weight: 500; }
 .main-nav a { color: var(--white); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--yellow); text-decoration-color: var(--yellow); }
 .nav-toggle { display: none; }
+@media (max-width: 1180px) { .main-nav { gap: 8px 20px; } }
 
-@media (max-width: 900px) {
+@media (max-width: 1020px) {
   .site-header .wrap { gap: 14px; }
   .nav-toggle { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--white); border: 2px solid var(--chip-line); padding: 8px 14px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .nav-toggle:hover { border-color: var(--yellow); color: var(--yellow); }

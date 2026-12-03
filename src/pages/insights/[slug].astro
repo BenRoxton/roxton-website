@@ -19,7 +19,7 @@ const date = d.date ? d.date.toLocaleDateString('en-GB', { day: 'numeric', month
 const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean).join(' · ');
 ---
 <Base title={d.title} description={d.summary} image={d.image}>
-  <PageIntro crumbs={[{ label: 'Insights', href: '/insights/' }, { label: d.topic }]} eyebrow={`Insights · ${d.topic}`} title={d.title}>
+  <PageIntro crumbs={[{ label: 'News & insights', href: '/insights/' }, { label: d.topic }]} eyebrow={`News & insights · ${d.topic}`} title={d.title}>
     <p slot="side" class="lede" style="font-size: 15px; font-weight: 400">{meta}</p>
   </PageIntro>
   {d.image && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position="center 50%" />}
@@ -47,7 +47,7 @@ const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean)
     <section class="on-dark">
       <div class="wrap" style="padding-top: 88px; padding-bottom: 88px">
         <div class="rule"></div>
-        <h2 class="h2--sm" style="margin-bottom: 36px">More insights</h2>
+        <h2 class="h2--sm" style="margin-bottom: 36px">More news & insights</h2>
         <div class="insight-grid">
           {more.map((p) => (
             <a class="card-dark insight-card" href={`/insights/${p.id}/`}>
