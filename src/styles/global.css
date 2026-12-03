@@ -344,6 +344,10 @@ a.card-dark:hover .card-title { color: var(--yellow); }
 .prose blockquote p + p { margin-top: 14px; font-size: 14px; color: var(--muted-dark); }
 .prose img { width: 100%; max-height: 560px; object-fit: cover; margin-top: 40px; }
 .prose img + em, .prose p:has(> img) + p > em:only-child { display: block; font-size: 14px; font-style: normal; color: var(--muted); }
+.prose p:has(> img ~ img) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 40px; }
+.prose p:has(> img ~ img) img { margin-top: 0; aspect-ratio: 4 / 5; height: 100%; }
+@media (max-width: 560px) { .prose p:has(> img ~ img) { grid-template-columns: 1fr; } .prose p:has(> img ~ img) img { aspect-ratio: 4 / 3; } }
+.prose > p:first-child { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); }
 .prose .lead { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); margin-bottom: 40px; }
 .prose .callout { background: var(--slate); color: var(--white); padding: 28px 32px; border-top: 4px solid var(--yellow); margin: 32px 0; }
 @media (max-width: 700px) { .prose { font-size: 17px; } .prose blockquote { padding: 32px 24px; font-size: 19px; } }
