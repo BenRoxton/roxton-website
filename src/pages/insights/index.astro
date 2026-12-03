@@ -7,8 +7,8 @@ import CtaBand from '../../components/CtaBand.astro';
 const posts = (await getCollection('insights', (p) => !p.data.draft))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 ---
-<Base title="Insights" description="Plain-English guidance on cladding remediation, funding and development.">
-  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights' }]} eyebrow="Insights" title="Plain-English guidance on remediation and development." lede="Funding, regulation and what to do next, from the people running the projects." />
+<Base title="Insights" description="Project news from Roxton Group, and plain-English guidance on cladding remediation, funding and regulation.">
+  <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Insights' }]} eyebrow="Insights" title="Project news and industry insight." lede="Updates from our sites, and plain-English guidance on funding, regulation and what to do next." />
   <section class="on-dark">
     <div class="wrap" style="padding-bottom: 100px">
       {posts.length === 0 && <p class="lede" style="padding-top: 8px">Articles are on their way. In the meantime, <a href="/contact/" style="color: var(--yellow)">talk to us</a> about your building or scheme.</p>}
