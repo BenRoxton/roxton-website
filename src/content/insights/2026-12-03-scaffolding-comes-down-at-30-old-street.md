@@ -5,7 +5,7 @@ practice: crc
 date: 2026-12-03
 author: Charlie Noblet MRICS
 authorRole: Operations Director
-readingTime: "2 min "
+readingTime: 1 min read
 summary: >-
   After six months under wraps, 30 Old Street is being revealed again, this time
   with its brand new façade.
@@ -17,16 +17,8 @@ The scaffolding is coming down at 30 Old Street, one of our cladding remediation
 
 The building has been under wraps since June. With works now almost complete, bar a few minor snags, it has been really satisfying to watch it revealed again, this time with its brand new façade.
 
-## What the works involved
-
-\[One or two sentences from Charlie: what was removed and what replaced it, for example the old cladding taken off and a new brick-effect rainscreen installed.\]
-
-## Keeping residents in place
-
-\[Optional: whether residents stayed in their homes during the works, and how disruption was kept down.\]
-
 ## What happens next
 
 The remaining snags will be closed out over the coming weeks, followed by final sign-off. We are looking forward to the final reveal.
 
-\[See the full project page\](/projects/old-street/)
+[See the full project page](/projects/old-street/)
