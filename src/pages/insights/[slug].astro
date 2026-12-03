@@ -13,7 +13,8 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const d = post.data;
 const { Content } = await render(post);
-const more = (await getCollection('insights', (p) => !p.data.draft && p.id !== post.id)).slice(0, 3);
+const more = (await getCollection('insights', (p) => !p.data.draft && p.id !== post.id))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)).slice(0, 3);
 const date = d.date ? d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '[Date]';
 const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean).join(' · ');
 ---
@@ -49,9 +50,12 @@ const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean)
         <h2 class="h2--sm" style="margin-bottom: 36px">More insights</h2>
         <div class="insight-grid">
           {more.map((p) => (
-            <a class="card-dark" href={`/insights/${p.id}/`}>
-              <span class="label">{p.data.topic}</span>
-              <span class="card-title">{p.data.title}</span>
+            <a class="card-dark insight-card" href={`/insights/${p.id}/`}>
+              {p.data.image && <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" /></span>}
+              <span class="insight-body">
+                <span class="label">{p.data.topic}</span>
+                <span class="card-title">{p.data.title}</span>
+              </span>
             </a>
           ))}
         </div>

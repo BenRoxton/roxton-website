@@ -33,4 +33,4 @@ We have really enjoyed working with the teams at TP Construction London, Quinsta
 
 There is still work to complete, but it is extremely rewarding to see the façade coming back together and the project reaching this important milestone.
 
-\[See the full project page\](/projects/old-street/)
+[See the full project page](/projects/old-street/)

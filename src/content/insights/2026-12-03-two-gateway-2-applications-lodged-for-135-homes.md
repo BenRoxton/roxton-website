@@ -29,4 +29,4 @@ Gateway 2 is the point where the Building Safety Regulator must approve the work
 
 That is 135 homes one step closer to being made safe, though there is still a long way to go. RoxtonCRC will provide project management and Employer's Agent services on both buildings through to completion.
 
-Navigating Gateway 2 on a remediation project? \[Talk to us\](/contact/) to see how RoxtonCRC can help.
+Navigating Gateway 2 on a remediation project? [Talk to us](/contact/) to see how RoxtonCRC can help.
