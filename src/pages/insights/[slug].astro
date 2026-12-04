@@ -22,7 +22,7 @@ const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean)
   <PageIntro crumbs={[{ label: 'News & insights', href: '/insights/' }, { label: d.topic }]} eyebrow={`News & insights · ${d.topic}`} title={d.title}>
     <p slot="side" class="lede" style="font-size: 15px; font-weight: 400">{meta}</p>
   </PageIntro>
-  {d.image && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position="center 50%" />}
+  {d.image && d.showHeaderImage && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position={d.imagePosition ?? "center 50%"} />}
 
   <div class="wrap content-split" style="padding-top: 88px; padding-bottom: 100px; gap: 72px">
     <article class="main prose"><Content /></article>
@@ -51,7 +51,7 @@ const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean)
         <div class="insight-grid">
           {more.map((p) => (
             <a class="card-dark insight-card" href={`/insights/${p.id}/`}>
-              {p.data.image && <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" /></span>}
+              {p.data.image && <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" style={p.data.imagePosition ? `object-position: ${p.data.imagePosition}` : undefined} /></span>}
               <span class="insight-body">
                 <span class="label">{p.data.topic}</span>
                 <span class="card-title">{p.data.title}</span>

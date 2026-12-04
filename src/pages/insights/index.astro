@@ -16,7 +16,7 @@ const posts = (await getCollection('insights', (p) => !p.data.draft))
         {posts.map((p) => (
           <a class="card-dark insight-card" href={`/insights/${p.id}/`}>
             {p.data.image && (
-              <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" /></span>
+              <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" style={p.data.imagePosition ? `object-position: ${p.data.imagePosition}` : undefined} /></span>
             )}
             <span class="insight-body">
               <span class="label">{p.data.topic}{p.data.date && <span class="insight-date"> · {p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}</span>

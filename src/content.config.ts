@@ -64,6 +64,8 @@ const insights = defineCollection({
     summary: z.string(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    imagePosition: z.string().optional(),
+    showHeaderImage: z.boolean().default(true),
     draft: z.boolean().default(false),
   }),
 });
