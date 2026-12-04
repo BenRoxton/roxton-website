@@ -10,13 +10,9 @@ summary: >-
   Gerardo Escobar joins Roxton Group as part of our Project Management team.
 image: /images/insights/welcome-gerardo.jpg
 imageAlt: Gerardo Escobar on site in a RoxtonCRC hi-vis vest
-imagePosition: center 25%
-showHeaderImage: false
 draft: false
 ---
 We're delighted to welcome Gerardo Escobar to Roxton Group as part of our Project Management team.
-
-![Portrait of Gerardo Escobar on site in a RoxtonCRC hi-vis vest](/images/insights/welcome-gerardo.jpg)
 
 Gerardo joins us at an exciting time, and we're looking forward to the impact he will make as he contributes to the continued growth of the business.
 

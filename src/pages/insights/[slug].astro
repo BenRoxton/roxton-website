@@ -18,6 +18,8 @@ const more = (await getCollection('insights', (p) => !p.data.draft && p.id !== p
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)).slice(0, 3);
 const date = d.date ? d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '[Date]';
 const heroSize = d.image ? await imageSize(d.image) : null;
+// Landscape photos run full width as a header. Square and portrait photos go at the
+// top of the article instead, shown whole, so they are never cropped.
 const heroWhole = heroSize ? heroSize.w / heroSize.h < 1.35 : false;
 const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean).join(' · ');
 ---
@@ -25,12 +27,10 @@ const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean)
   <PageIntro crumbs={[{ label: 'News & insights', href: '/insights/' }, { label: d.topic }]} eyebrow={`News & insights · ${d.topic}`} title={d.title}>
     <p slot="side" class="lede" style="font-size: 15px; font-weight: 400">{meta}</p>
   </PageIntro>
-  {d.image && d.showHeaderImage && (heroWhole
-    ? <div class="hero-img hero-img--whole"><img src={d.image} alt={d.imageAlt ?? ''} width={heroSize?.w} height={heroSize?.h} fetchpriority="high" /></div>
-    : <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position={d.imagePosition ?? "center 50%"} />)}
+  {d.image && d.showHeaderImage && !heroWhole && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position={d.imagePosition ?? "center 50%"} />}
 
   <div class="wrap content-split" style="padding-top: 88px; padding-bottom: 100px; gap: 72px">
-    <article class="main prose"><Content /></article>
+    <article class="main prose">{d.image && d.showHeaderImage && heroWhole && <img class="lead-img" src={d.image} alt={d.imageAlt ?? ''} width={heroSize?.w} height={heroSize?.h} style={`--ar: ${(heroSize!.w / heroSize!.h).toFixed(4)}`} fetchpriority="high" />}<Content /></article>
     <aside class="sticky">
       <div class="box--raised">
         <Lockup suffix={d.practice.toUpperCase()} size="sm" />

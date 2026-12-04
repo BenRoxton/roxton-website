@@ -11,15 +11,11 @@ summary: >-
   has already made across our cladding remediation and building safety projects.
 image: /images/insights/anya-six-months.jpg
 imageAlt: Anya White, Project Manager at RoxtonCRC
-imagePosition: center 22%
-showHeaderImage: false
 draft: false
 ---
 Six months in, it's time to celebrate the real impact Anya White has already made for our clients, and to thank her for her hard work and valued input as Project Manager across our cladding remediation and building safety projects.
 
 As a former Site Manager with Berkeley and Vistry Group, Anya brings practical, site-based experience that adds real value at every stage, from technical design to quality assurance once works are underway.
-
-![Portrait of Anya White, Project Manager](/images/insights/anya-six-months.jpg)
 
 Here's a snapshot of what she's achieved so far.
 

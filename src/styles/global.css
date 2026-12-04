@@ -144,8 +144,6 @@ a, button { transition: color .15s ease, background-color .15s ease, border-colo
 
 /* Full-width hero image with an optional caption flag top right */
 .hero-img { position: relative; background: var(--slate); }
-.hero-img.hero-img--whole { display: flex; justify-content: center; padding: 0 0 56px; }
-.hero-img.hero-img--whole img { width: auto; max-width: min(100%, 1120px); height: auto; max-height: 640px; object-fit: contain; }
 .hero-img img { width: 100%; height: var(--h, 600px); object-fit: cover; }
 .hero-flag { position: absolute; right: 0; top: 0; padding: 8px 14px; background: var(--slate); color: var(--yellow); font-size: 12px; font-weight: 500; }
 @media (max-width: 700px) { .hero-img img { height: min(var(--h, 600px), 62vw + 120px); } }
@@ -347,11 +345,12 @@ a.card-dark:hover .card-title { color: var(--yellow); }
 .prose img { display: block; width: 100%; height: auto; max-width: min(100%, calc(720px * var(--ar, 1.5))); margin: 40px auto 0; }
 .prose img + em, .prose p:has(> img) + p > em:only-child { display: block; font-size: 14px; font-style: normal; color: var(--muted); }
 .prose img[alt^="Portrait"], .prose img[alt^="Poster"] { max-width: min(440px, 100%); margin-left: 0; }
+.prose .lead-img { margin: 0 0 40px; }
 /* Two or more images on one line: a row of equal height, each at its own width. */
 .prose p:has(> img ~ img) { display: flex; gap: 6px; margin-top: 40px; align-items: flex-start; }
 .prose p:has(> img ~ img) img { flex: var(--ar, 1) 1 0; width: 0; min-width: 0; max-width: none; margin: 0; }
 @media (max-width: 560px) { .prose p:has(> img ~ img) { flex-direction: column; } .prose p:has(> img ~ img) img { width: 100%; flex: none; } }
-.prose > p:first-child { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); }
+.prose > p:first-of-type { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); }
 .prose .lead { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); margin-bottom: 40px; }
 .prose .callout { background: var(--slate); color: var(--white); padding: 28px 32px; border-top: 4px solid var(--yellow); margin: 32px 0; }
 @media (max-width: 700px) { .prose { font-size: 17px; } .prose blockquote { padding: 32px 24px; font-size: 19px; } }
