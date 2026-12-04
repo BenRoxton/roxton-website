@@ -144,6 +144,8 @@ a, button { transition: color .15s ease, background-color .15s ease, border-colo
 
 /* Full-width hero image with an optional caption flag top right */
 .hero-img { position: relative; background: var(--slate); }
+.hero-img.hero-img--whole { display: flex; justify-content: center; padding: 0 0 56px; }
+.hero-img.hero-img--whole img { width: auto; max-width: min(100%, 1120px); height: auto; max-height: 640px; object-fit: contain; }
 .hero-img img { width: 100%; height: var(--h, 600px); object-fit: cover; }
 .hero-flag { position: absolute; right: 0; top: 0; padding: 8px 14px; background: var(--slate); color: var(--yellow); font-size: 12px; font-weight: 500; }
 @media (max-width: 700px) { .hero-img img { height: min(var(--h, 600px), 62vw + 120px); } }
@@ -341,12 +343,14 @@ a.card-dark:hover .card-title { color: var(--yellow); }
 .prose blockquote { margin: 48px 0; padding: 40px 44px; background: var(--slate); color: var(--white); border-top: 4px solid var(--yellow); font-size: 22px; line-height: 1.5; }
 .prose blockquote::before { content: "\201C"; display: block; font-size: 72px; line-height: .6; color: var(--yellow); font-weight: 700; margin-bottom: 8px; }
 .prose blockquote p + p { margin-top: 14px; font-size: 14px; color: var(--muted-dark); }
-.prose img { width: 100%; max-height: 560px; object-fit: cover; margin-top: 40px; }
+/* Article images keep their own shape: never cropped. --ar (width/height) is set at build time. */
+.prose img { display: block; width: 100%; height: auto; max-width: min(100%, calc(720px * var(--ar, 1.5))); margin: 40px auto 0; }
 .prose img + em, .prose p:has(> img) + p > em:only-child { display: block; font-size: 14px; font-style: normal; color: var(--muted); }
-.prose img[alt^="Portrait"], .prose img[alt^="Poster"] { max-width: min(440px, 100%); }
-.prose p:has(> img ~ img) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 40px; }
-.prose p:has(> img ~ img) img { margin-top: 0; aspect-ratio: 4 / 5; height: 100%; }
-@media (max-width: 560px) { .prose p:has(> img ~ img) { grid-template-columns: 1fr; } .prose p:has(> img ~ img) img { aspect-ratio: 4 / 3; } }
+.prose img[alt^="Portrait"], .prose img[alt^="Poster"] { max-width: min(440px, 100%); margin-left: 0; }
+/* Two or more images on one line: a row of equal height, each at its own width. */
+.prose p:has(> img ~ img) { display: flex; gap: 6px; margin-top: 40px; align-items: flex-start; }
+.prose p:has(> img ~ img) img { flex: var(--ar, 1) 1 0; width: 0; min-width: 0; max-width: none; margin: 0; }
+@media (max-width: 560px) { .prose p:has(> img ~ img) { flex-direction: column; } .prose p:has(> img ~ img) img { width: 100%; flex: none; } }
 .prose > p:first-child { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); }
 .prose .lead { font-size: 22px; line-height: 1.55; font-weight: 300; color: var(--slate); margin-bottom: 40px; }
 .prose .callout { background: var(--slate); color: var(--white); padding: 28px 32px; border-top: 4px solid var(--yellow); margin: 32px 0; }
