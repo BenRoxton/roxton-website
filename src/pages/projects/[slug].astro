@@ -6,6 +6,7 @@ import HeroImage from '../../components/HeroImage.astro';
 import PracticeTag from '../../components/PracticeTag.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { imageSize } from '../../lib/rehype-image-size.mjs';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects', (p) => !p.data.draft);
@@ -24,6 +25,11 @@ const practiceName = d.practice === 'crc' ? 'remediation' : 'development';
 const cta = d.practice === 'crc'
   ? { heading: 'Responsible for a building like this?', text: "Tell us about it and we'll talk you through the next step.", button: 'Discuss a building' }
   : { heading: 'Bringing a scheme like this forward?', text: 'Talk to us about where it is now and what it needs next.', button: 'Discuss a scheme' };
+// Photos too small to fill the screen (for example from the brochure) sit whole at
+// the top of the text instead of being stretched into a blurry full-width banner.
+const heroSrc = d.heroImage ?? d.image;
+const heroSize = await imageSize(heroSrc);
+const heroFull = !heroSize || heroSize.w >= 1400;
 const serviceHref = d.practice === 'crc' ? '/cladding-remediation/' : '/project-management/';
 ---
 <Base title={d.title} description={d.intro} image={d.heroImage ?? d.image}>
@@ -36,10 +42,10 @@ const serviceHref = d.practice === 'crc' ? '/cladding-remediation/' : '/project-
       {isCase && <span class="eyebrow eyebrow--yellow" style="margin: 0">Case study</span>}
     </div>
   </PageIntro>
-  <HeroImage src={d.heroImage ?? d.image} alt={d.heroAlt ?? d.imageAlt} height={620} position={d.heroPosition} />
+  {heroFull && <HeroImage src={heroSrc} alt={d.heroAlt ?? d.imageAlt} height={620} position={d.heroPosition} />}
 
   {d.facts.length > 0 && (
-    <section class="overlap" aria-label="Key facts">
+    <section class={heroFull ? "overlap" : "overlap overlap--flat"} aria-label="Key facts">
       <div class="wrap overlap-grid" style="--min: 150px">
         {d.facts.map((f) => (
           <div class="card-dark card-dark--fact">
@@ -53,6 +59,7 @@ const serviceHref = d.practice === 'crc' ? '/cladding-remediation/' : '/project-
 
   <div class="wrap content-split" style="padding-top: 96px; padding-bottom: 96px">
     <article class="main prose">
+      {!heroFull && <img class="lead-img" src={heroSrc} alt={d.heroAlt ?? d.imageAlt} width={heroSize?.w} height={heroSize?.h} style={`--ar: ${heroSize ? (heroSize.w / heroSize.h).toFixed(4) : 1.5}`} />}
       <Content />
     </article>
 
@@ -72,13 +79,6 @@ const serviceHref = d.practice === 'crc' ? '/cladding-remediation/' : '/project-
                 <span>{s.name}{s.note && <span class="note"> · {s.note}</span>}</span></li>
             ))}
           </ol>
-        </div>
-      )}
-      {d.lead && (
-        <div class="box">
-          <p class="label">Project lead</p>
-          <p style="font-weight: 600">{d.lead}</p>
-          {d.leadRole && <p class="muted" style="font-size: 14px">{d.leadRole}</p>}
         </div>
       )}
       {isCase && (

@@ -7,12 +7,34 @@ import Filters from '../../components/Filters.astro';
 import CtaBand from '../../components/CtaBand.astro';
 
 const projects = (await getCollection('projects', (p) => !p.data.draft)).sort((a, b) => a.data.order - b.data.order);
+const cases = projects.filter((p) => p.data.template === 'case-study');
 const counts = { all: projects.length, crc: projects.filter((p) => p.data.practice === 'crc').length, pm: projects.filter((p) => p.data.practice === 'pm').length };
 ---
 <Base title="Projects" description="Cladding remediation and development projects by Roxton Group.">
   <div data-filter-scope>
-    <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} eyebrow="Projects" title="Our work, on site and in planning." lede="Cladding remediation and development projects across London, Surrey and Hampshire." />
-    <section class="on-dark"><div class="wrap" style="padding-bottom: 40px"><Filters counts={counts} label="Filter projects" /></div></section>
+    <PageIntro crumbs={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} eyebrow="Projects" title="Our work, on site and in planning." lede="Cladding &amp; Building Safety Remediation and Development Projects across the UK." />
+    {cases.length > 0 && (
+      <section class="on-dark" aria-labelledby="case-studies">
+        <div class="wrap" style="padding-bottom: 72px">
+          <h2 id="case-studies" class="h2" style="margin-bottom: 24px">Case studies</h2>
+          <div class="case-grid">
+            {cases.map((c) => (
+              <a class="case-card" href={`/projects/${c.id}/`}>
+                <img src={c.data.image} alt={c.data.imageAlt} loading="lazy" decoding="async" style={`object-position: ${c.data.imagePosition}`} />
+                <span class="case-card__body">
+                  <span class="eyebrow eyebrow--yellow" style="margin: 0">Case study</span>
+                  <span class="case-card__title">{c.data.headline ?? c.data.title}</span>
+                  <span class="case-card__meta">{c.data.facts.filter((f) => ['Client', 'Project value', 'On site'].includes(f.label)).map((f) => f.value).join(' · ')}</span>
+                  <span class="case-card__text">{c.data.intro}</span>
+                  <span class="card-more">Read the case study <span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+    <section class="on-dark"><div class="wrap" style="padding-bottom: 40px"><h2 class="h2" style="margin-bottom: 24px">All projects</h2><Filters counts={counts} label="Filter projects" /></div></section>
     <section class="wrap" style="padding-top: 72px; padding-bottom: 100px">
       <div class="project-grid project-grid--lg">
         {projects.map((p) => <ProjectCard project={p} showStatus tall={false} />)}

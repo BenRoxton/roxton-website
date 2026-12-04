@@ -22,7 +22,7 @@ const nav = [
   { href: '/project-management/', label: 'Project Management' },
   { href: '/projects/', label: 'Projects' },
   { href: '/people/', label: 'People' },
-  { href: '/insights/', label: 'News & insights' },
+  { href: '/insights/', label: 'News & Insights' },
 ];
 const fullTitle = path === '/' ? 'Roxton Group | Cladding remediation and development project management' : `${title} | Roxton Group`;
 const canonical = new URL(path, Astro.site);
@@ -70,14 +70,14 @@ const canonical = new URL(path, Astro.site);
         <p>{settings.addressLine1}, {settings.addressLine2} · <a href={`tel:${settings.phoneHref}`}>{settings.phone}</a></p>
       </div>
       <nav class="links" aria-label="Footer">
-        <a href="/cladding-remediation/">Cladding remediation</a>
-        <a href="/project-management/">Project management</a>
+        <a href="/cladding-remediation/">Cladding Remediation</a>
+        <a href="/project-management/">Project Management</a>
         <a href="/contact/">Contact</a>
         <a href="/privacy/">Privacy</a>
       </nav>
-      <div>
-        <p>Company number {settings.companyNumber}</p>
-        <p style="margin-top: 4px">Regulated by RICS · CQMS</p>
+      <div class="footer-legal">
+        <p><strong>Regulated by RICS</strong> · <strong>CQMS accredited</strong></p>
+        {settings.companies.map((c) => <p>{c.name} · {c.number}</p>)}
       </div>
     </div>
   </footer>

@@ -1,11 +1,11 @@
 ---
-title: North Greenwich
+title: The Lighterman, Greenwich
 practice: crc
 template: case-study
 headline: Making four occupied buildings safe at The Lighterman
 role: Project Manager, Employer's Agent and QS
 summary: 4 occupied buildings · 224 homes · 6 to 24 storeys
-status: On site · completion Q4 2026
+status: On site
 intro: Recladding 224 homes on Greenwich Peninsula, across three wall types and up to 24 storeys, while residents stay at home.
 image: /images/projects/north-greenwich.jpg
 imageAlt: North Greenwich tower during recladding
@@ -22,9 +22,7 @@ facts:
 stages:
   - { name: Pre-contract, state: done }
   - { name: Construction, state: current, note: current stage }
-  - { name: Completion, state: next, note: Q4 2026 }
-lead: "[Roxton lead for this project]"
-leadRole: "[Role]"
+  - { name: Completion, state: next }
 featured: true
 order: 1
 ---
@@ -87,6 +85,6 @@ With every building occupied, how the works affect people's homes matters as muc
 
 ## Where it stands
 
-Works are on site, with practical completion forecast for Q4 2026.
+Works are on site.
 
 [Once complete: the outcome in plain terms, for example certification achieved, EWS1 forms issued so homes can be sold and mortgaged again, and how the programme and budget compared with the plan.]

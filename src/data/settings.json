@@ -11,5 +11,19 @@
   ],
   "coverage": "Working on projects across the UK",
   "office": "Offices in London W1",
-  "linkedin": ""
+  "linkedin": "",
+  "companies": [
+    {
+      "name": "Roxton Group Ltd",
+      "number": "15682197"
+    },
+    {
+      "name": "Roxton Cladding Remediation Consultants Ltd",
+      "number": "16048466"
+    },
+    {
+      "name": "Roxton Project Management Ltd",
+      "number": "17072158"
+    }
+  ]
 }

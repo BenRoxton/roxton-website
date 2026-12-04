@@ -1,35 +1,37 @@
 ---
-title: Old Street
+title: Old Street, London
 practice: crc
 role: Project Manager, Employer's Agent and funding
-summary: Cladding Safety Scheme funded
-status: On site since April 2026
-intro: Replacing the facade of a London building, funded through the Cladding Safety Scheme.
+summary: Cladding Safety Scheme funded · £2.4m
+status: Works nearing completion
+intro: Replacing the brick slip and render façades of a six-storey London building, funded through the Cladding Safety Scheme.
 image: /images/projects/old-street-scaffold.jpg
-imageAlt: Old Street building under scaffold for facade replacement
-heroImage: /images/projects/old-street-facade.jpg
-heroAlt: Old Street facade
+imageAlt: Old Street building under scaffold for façade replacement
+heroImage: /images/projects/old-street-complete.jpg
+heroAlt: 30 Old Street with its new brick façade after the scaffold came down
+heroPosition: center 45%
 facts:
-  - { label: Our role, value: "Project Manager, Employer's Agent and funding" }
+  - { label: Client, value: Fraser Real Estate }
+  - { label: Project value, value: £2.4m }
+  - { label: On site, value: 7 months }
   - { label: Funding, value: Cladding Safety Scheme }
-  - { label: Value, value: £2.4m }
-  - { label: On site, value: Since April 2026 }
 stages:
   - { name: Funding secured, state: done }
-  - { name: Construction, state: current, note: current stage }
-  - { name: Completion, state: next }
+  - { name: Construction, state: done }
+  - { name: Snagging and sign-off, state: current, note: current stage }
 gallery:
-  - { src: /images/projects/old-street-facade.jpg, alt: Old Street facade before works }
+  - { src: /images/projects/old-street-facade.jpg, alt: Old Street façade before works }
   - { src: /images/projects/old-street-scaffold.jpg, alt: Old Street under scaffold }
-lead: "[Roxton lead for this scheme]"
 featured: true
 order: 4
 ---
 
 ## The challenge
 
-[What was wrong with the external wall, and who was responsible for putting it right. To confirm with Ben.]
+Old Street is a six-storey residential building with retail at ground level. The remedial work includes removing and replacing the sheathing board, insulation and the brick slip and render façades, so that horizontal and vertical cavity barriers can be installed.
 
 ## What we're doing
 
-Roxton CRC secured Cladding Safety Scheme funding and is acting as Project Manager and Employer's Agent through construction. Works have been on site since April 2026.
+Roxton CRC secured Cladding Safety Scheme funding and is acting as Project Manager and Employer's Agent. Tri Project Construction began the full cladding remediation works in spring 2026, following the pre-construction services agreement (PCSA).
+
+The scaffold has now come down to reveal the new façade, with the remaining snags being closed out ahead of final sign-off.

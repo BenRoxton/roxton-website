@@ -11,7 +11,11 @@ import CtaBand from '../components/CtaBand.astro';
 import TeamCarousel from '../components/TeamCarousel.astro';
 import home from '../data/home.json';
 import clients from '../data/clients.json';
+import { cropPosition } from '../lib/rehype-image-size.mjs';
 
+const news = (await getCollection('insights', (p) => !p.data.draft))
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)).slice(0, 3);
+const newsPos = Object.fromEntries(await Promise.all(news.map(async (p) => [p.id, p.data.image ? await cropPosition(p.data.image, 16 / 10, p.data.imagePosition) : ''])));
 const featured = (await getCollection('projects', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Home">
@@ -22,13 +26,13 @@ const featured = (await getCollection('projects', (p) => !p.data.draft && p.data
     <div class="wrap overlap-grid" style="--min: 420px">
       <a class="card-dark" href="/cladding-remediation/" style="gap: 14px; padding: 40px 40px 44px">
         <Lockup suffix="CRC" size="tag" class="self-start" />
-        <span class="card-title" style="font-size: 22px">Cladding remediation</span>
+        <span class="card-title" style="font-size: 22px">Cladding Remediation</span>
         <span class="card-text">{home.crcCard}</span>
         <span class="card-more">Explore cladding remediation <span aria-hidden="true">→</span></span>
       </a>
       <a class="card-dark" href="/project-management/" style="gap: 14px; padding: 40px 40px 44px">
         <Lockup suffix="PM" size="tag" />
-        <span class="card-title" style="font-size: 22px">Project management</span>
+        <span class="card-title" style="font-size: 22px">Project Management</span>
         <span class="card-text">{home.pmCard}</span>
         <span class="card-more">Explore project management <span aria-hidden="true">→</span></span>
       </a>
@@ -66,6 +70,29 @@ const featured = (await getCollection('projects', (p) => !p.data.draft && p.data
   </section>
 
   <TeamCarousel heading={home.teamHeading} />
+
+  {news.length > 0 && (
+    <section class="on-dark" aria-labelledby="latest-news">
+      <div class="wrap section">
+        <div class="section-head" style="margin-bottom: 32px">
+          <div><div class="rule"></div><h2 class="h2" id="latest-news">Latest news</h2></div>
+          <a class="link-strong" href="/insights/">All news &amp; insights</a>
+        </div>
+        <div class="insight-grid">
+          {news.map((p) => (
+            <a class="card-dark insight-card" href={`/insights/${p.id}/`}>
+              {p.data.image && <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" style={`object-position: ${newsPos[p.id]}`} /></span>}
+              <span class="insight-body">
+                <span class="label">{p.data.topic}{p.data.date && <span class="insight-date"> · {p.data.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>}</span>
+                <span class="card-title">{p.data.title}</span>
+                <span class="card-more">Read <span aria-hidden="true">→</span></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <CtaBand heading={home.ctaHeading} text={home.ctaText} button="Discuss a building" />
 </Base>

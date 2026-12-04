@@ -25,7 +25,6 @@ stages:
 gallery:
   - { src: /images/projects/meridian-quays-dusk.jpg, alt: CGI of Meridian Quays at dusk, position: center 30% }
   - { src: /images/projects/meridian-quays-day.jpg, alt: CGI of Meridian Quays by day, position: center 30% }
-lead: "[Roxton lead for this scheme]"
 featured: true
 order: 2
 ---
