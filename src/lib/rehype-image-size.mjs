@@ -32,3 +32,30 @@ export default function rehypeImageSize() {
     }));
   };
 }
+
+// Where to aim a crop. Face positions come from tools/detect-faces.py; photos
+// without one fall back to the upper third for portraits (where heads usually
+// are) and the centre for everything else. An explicit position always wins.
+let focalPoints = null;
+function focalFor(src) {
+  if (!focalPoints) {
+    try { focalPoints = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'focal-points.json'), 'utf8')); }
+    catch { focalPoints = {}; }
+  }
+  return focalPoints[src] ?? null;
+}
+
+const clamp = (n) => Math.min(100, Math.max(0, n));
+// Converts a focal point into a CSS object-position that keeps it centred in a
+// box of the given width/height ratio when the image is cropped to cover it.
+export async function cropPosition(src, boxAspect, explicit) {
+  if (explicit) return explicit;
+  const size = await imageSize(src);
+  if (!size) return 'center 50%';
+  const a = size.w / size.h;
+  const f = focalFor(src) ?? { x: 0.5, y: a < 1 ? 0.3 : 0.5 };
+  let x = 50, y = 50;
+  if (a < boxAspect) y = clamp(((f.y / a - 1 / (2 * boxAspect)) / (1 / a - 1 / boxAspect)) * 100);
+  else if (a > boxAspect) x = clamp(((f.x * a - boxAspect / 2) / (a - boxAspect)) * 100);
+  return `${x.toFixed(1)}% ${y.toFixed(1)}%`;
+}

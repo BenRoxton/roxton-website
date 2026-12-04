@@ -111,6 +111,14 @@ content:
       - { name: summary, label: Summary, type: text, required: true }
       - { name: image, label: Header image, type: image }
       - { name: imageAlt, label: Header image description, type: string }
+      - name: imagePosition
+        label: Header image focus (leave blank to aim at faces automatically)
+        type: select
+        options:
+          values:
+            - { value: 'center 15%', label: Top }
+            - { value: 'center 50%', label: Middle }
+            - { value: 'center 85%', label: Bottom }
       - { name: draft, label: Draft (hidden), type: boolean, default: false }
       - { name: body, label: Article, type: rich-text }
 

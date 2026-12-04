@@ -5,7 +5,7 @@ import PageIntro from '../../components/PageIntro.astro';
 import HeroImage from '../../components/HeroImage.astro';
 import Lockup from '../../components/Lockup.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { imageSize } from '../../lib/rehype-image-size.mjs';
+import { imageSize, cropPosition } from '../../lib/rehype-image-size.mjs';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights', (p) => !p.data.draft);
@@ -16,18 +16,20 @@ const d = post.data;
 const { Content } = await render(post);
 const more = (await getCollection('insights', (p) => !p.data.draft && p.id !== post.id))
   .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0)).slice(0, 3);
+const morePos = Object.fromEntries(await Promise.all(more.map(async (p) => [p.id, p.data.image ? await cropPosition(p.data.image, 16 / 10, p.data.imagePosition) : ''])));
 const date = d.date ? d.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '[Date]';
 const heroSize = d.image ? await imageSize(d.image) : null;
 // Landscape photos run full width as a header. Square and portrait photos go at the
 // top of the article instead, shown whole, so they are never cropped.
 const heroWhole = heroSize ? heroSize.w / heroSize.h < 1.35 : false;
+const heroPos = d.image ? await cropPosition(d.image, 1280 / 460, d.imagePosition) : undefined;
 const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean).join(' · ');
 ---
 <Base title={d.title} description={d.summary} image={d.image}>
   <PageIntro crumbs={[{ label: 'News & insights', href: '/insights/' }, { label: d.topic }]} eyebrow={`News & insights · ${d.topic}`} title={d.title}>
     <p slot="side" class="lede" style="font-size: 15px; font-weight: 400">{meta}</p>
   </PageIntro>
-  {d.image && d.showHeaderImage && !heroWhole && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position={d.imagePosition ?? "center 50%"} />}
+  {d.image && d.showHeaderImage && !heroWhole && <HeroImage src={d.image} alt={d.imageAlt ?? ''} height={460} position={heroPos} />}
 
   <div class="wrap content-split" style="padding-top: 88px; padding-bottom: 100px; gap: 72px">
     <article class="main prose">{d.image && d.showHeaderImage && heroWhole && <img class="lead-img" src={d.image} alt={d.imageAlt ?? ''} width={heroSize?.w} height={heroSize?.h} style={`--ar: ${(heroSize!.w / heroSize!.h).toFixed(4)}`} fetchpriority="high" />}<Content /></article>
@@ -56,7 +58,7 @@ const meta = [d.author && `By ${d.author}`, date, d.readingTime].filter(Boolean)
         <div class="insight-grid">
           {more.map((p) => (
             <a class="card-dark insight-card" href={`/insights/${p.id}/`}>
-              {p.data.image && <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" style={p.data.imagePosition ? `object-position: ${p.data.imagePosition}` : undefined} /></span>}
+              {p.data.image && <span class="insight-thumb"><img src={p.data.image} alt="" loading="lazy" decoding="async" style={`object-position: ${morePos[p.id]}`} /></span>}
               <span class="insight-body">
                 <span class="label">{p.data.topic}</span>
                 <span class="card-title">{p.data.title}</span>
